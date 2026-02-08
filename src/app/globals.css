@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  background-color: #03140A;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+:root {
+  --primary-bg: #03140A;
+  --accent-pine: #00FF94;
+  --accent-cyan: #A6F0FF;
+}
+
+@layer base {
+  body {
+    @apply bg-primary-bg text-white overflow-x-hidden selection:bg-accent-pine selection:text-primary-bg;
+    /* 스크롤바 숨기기 (영상을 보는 느낌을 위해) */
+    -ms-overflow-style: none;
+    /* IE, Edge */
+    scrollbar-width: none;
+    /* Firefox */
+  }
+
+  body::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari, Opera */
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-primary-bg/40 backdrop-blur-xl border border-white/10;
+  }
+
+  .glow-border {
+    @apply relative overflow-hidden;
+    box-shadow: 0 0 20px rgba(0, 255, 148, 0.1);
+  }
+}
+
+.primary-bg {
+  background-color: var(--primary-bg);
+}
+
+.accent-pine {
+  color: var(--accent-pine);
+}
+
+.accent-cyan {
+  color: var(--accent-cyan);
+}
